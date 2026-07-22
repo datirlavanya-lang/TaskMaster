@@ -218,7 +218,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 Developed by Lavanya Datir - A passionate developer focused on creating intuitive and efficient web applications.
 
 - GitHub: https://github.com/datirlavanya-lang
-- LinkedIn: linkedin.com/in/lavanya-datir-371742353
+- LinkedIn: https://linkedin.com/in/lavanya-datir-371742353
 - Email: datirlavanya@gmail.com
 
 ## Acknowledgments
