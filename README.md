@@ -1,210 +1,207 @@
-<<<<<<< HEAD
-# 🏢 Society Management System
+# TaskMaster
 
-A comprehensive, full-stack web application for managing residential societies, built with Django. This system streamlines financial operations, resident management, duty assignments, and community communication.
+A modern, feature-rich task management application built with Django. TaskMaster helps you stay organized by providing an intuitive interface for managing your daily tasks with advanced features like due dates, priority levels, filtering, sorting, and search capabilities.
 
-## 🌟 Features
+## Features
 
 ### Core Functionality
-- **Financial Management**: Automated maintenance billing, payment processing, and comprehensive financial reporting
-- **Resident Management**: Digital resident directory, unit allocation, and communication portal
-- **Duty Management**: Automated duty rotation system with scheduling and performance tracking
-- **Analytics Dashboard**: Real-time insights with data visualization and trend analysis
-- **Role-Based Access**: Secure authentication with admin and resident roles
-- **Payment Processing**: Multiple payment methods (UPI, Cash, Check, Bank Transfer) with automatic charge reconciliation
+- **Task Management**: Create, edit, and delete tasks with ease
+- **Task Completion**: Toggle task completion status with a single click
+- **Task Notes**: Add optional notes to tasks for additional context
 
 ### Advanced Features
-- **Automatic Charge Reconciliation**: Payments automatically mark associated charges as paid
-- **Bulk Operations**: Generate maintenance charges for multiple units simultaneously
-- **Audit Trail**: Activity logging for all financial transactions
-- **Export Functionality**: Generate PDF and Excel reports for financial records
-- **Mobile Responsive**: Fully responsive design optimized for all devices
-- **Real-time Updates**: Dashboard statistics update automatically with new data
+- **Due Dates**: Set deadlines for tasks with a user-friendly date picker
+- **Overdue Highlighting**: Tasks past their due date are highlighted in red for easy identification
+- **Priority Levels**: Assign priority to tasks (Low/Medium/High) with color-coded tags:
+  - 🔴 High - Red tag
+  - 🟡 Medium - Yellow tag
+  - 🟢 Low - Green tag
 
-## 🚀 Tech Stack
+### Filtering & Sorting
+- **Filter by Status**: View All tasks, Active tasks only, or Completed tasks only
+- **Sort Options**: 
+  - Sort by creation date (newest first)
+  - Sort by priority (High → Medium → Low)
+  - Sort by due date
 
-### Backend
-- **Framework**: Django 4.2+
-- **Database**: SQLite (development), PostgreSQL (production ready)
-- **Authentication**: Django's built-in authentication system
-- **ORM**: Django ORM for database operations
+### Search
+- **Real-time Search**: Find tasks instantly by typing in the search bar
+- **Case-insensitive**: Search works regardless of letter case
 
-### Frontend
-- **Framework**: Bootstrap 5.3
-- **CSS**: Custom CSS with modern gradients and animations
-- **JavaScript**: Bootstrap 5 JavaScript components
-- **Icons**: Emoji-based icon system for lightweight implementation
+### Progress Tracking
+- **Visual Progress Bar**: Shows completion progress with a visual indicator
+- **Task Counter**: Displays "X of Y done" to track your productivity
 
-### Development Tools
-- **Version Control**: Git
-- **Package Management**: pip
-- **Environment**: Python 3.8+
+### User Interface
+- **Modern Dark Theme**: Beautiful dark mode interface for reduced eye strain
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Clean Layout**: Intuitive and clutter-free user experience
+- **Color-coded Elements**: Visual cues for priority, overdue status, and completion
 
-## 📋 Installation
+## Technologies Used
+
+- **Backend**: Django 4.2.7
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **Database**: SQLite (default Django database)
+- **Python**: 3.x
+
+## Installation
 
 ### Prerequisites
-- Python 3.8 or higher
+- Python 3.x installed
 - pip (Python package manager)
-- Virtual environment (recommended)
 
 ### Setup Instructions
 
 1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/society-management-system.git
-cd society-management-system
+   ```bash
+   git clone <repository-url>
+   cd storefront
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run migrations**
+   ```bash
+   python manage.py makemigrations TaskMaster
+   python manage.py migrate
+   ```
+
+4. **Create a superuser (optional)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+5. **Run the development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+6. **Access the application**
+   Open your browser and navigate to: `http://127.0.0.1:8000/todo/`
+
+## Usage
+
+### Adding a Task
+1. Enter a task title in the "What needs doing?" field
+2. Optionally add a note for additional context
+3. Set a due date (optional) using the date picker
+4. Select a priority level (default: Medium)
+5. Click "Add task" to create the task
+
+### Managing Tasks
+- **Complete a Task**: Click the circle button next to a task to toggle completion
+- **Edit a Task**: Click "Edit" to modify task details
+- **Delete a Task**: Click "Delete" and confirm to remove a task
+
+### Filtering Tasks
+- Click "All" to view all tasks
+- Click "Active" to view only incomplete tasks
+- Click "Completed" to view only completed tasks
+
+### Sorting Tasks
+- Use the dropdown to sort by:
+  - Created (default)
+  - Priority
+  - Due Date
+
+### Searching Tasks
+- Type in the search box to find tasks by title
+- Click the search button (🔍) or press Enter to search
+- Search is case-insensitive
+
+## Project Structure
+
+```
+TaskMaster/
+├── __init__.py
+├── admin.py                 # Django admin configuration
+├── apps.py                   # App configuration
+├── forms.py                  # Form definitions for task creation/editing
+├── migrations/               # Database migrations
+│   ├── 0001_initial.py
+│   ├── 0002_task_due_date_task_priority_alter_task_id.py
+│   └── 0003_alter_task_due_date.py
+├── models.py                 # Task model definition
+├── templates/                # HTML templates
+│   └── TaskMaster/
+│       ├── to.html           # Main task list template
+│       ├── to2.html          # Task edit template
+│       └── task_confirm_delete.html  # Delete confirmation template
+├── tests.py                  # Unit tests
+├── urls.py                   # URL routing configuration
+└── views.py                  # View functions for handling requests
 ```
 
-2. **Create a virtual environment**
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+## Database Schema
+
+### Task Model
+- `title` (CharField): Task title (max 200 characters)
+- `note` (TextField): Optional task notes
+- `completed` (BooleanField): Task completion status (default: False)
+- `due_date` (DateField): Optional due date for the task
+- `priority` (CharField): Priority level (Low/Medium/High, default: Medium)
+- `created_at` (DateTimeField): Timestamp when task was created
+- `updated_at` (DateTimeField): Timestamp when task was last updated
+
+## API Endpoints
+
+- `GET /todo/` - View task list with optional filtering, sorting, and search
+- `POST /todo/` - Create a new task
+- `GET /todo/edit/<id>/` - View task edit form
+- `POST /todo/edit/<id>/` - Update an existing task
+- `POST /todo/delete/<id>/` - Delete a task
+- `POST /todo/toggle/<id>/` - Toggle task completion status
+
+## Customization
+
+### Changing the Color Theme
+Edit the CSS variables in `templates/TaskMaster/to.html`:
+```css
+:root {
+    --bg:#0f172a;           /* Background color */
+    --surface:#1e293b;       /* Card/surface color */
+    --text:#f1f5f9;          /* Text color */
+    --accent:#14b8a6;        /* Primary accent color */
+    --danger:#f87171;        /* Error/danger color */
+    --warning:#fbbf24;       /* Warning color */
+    --success:#34d399;       /* Success color */
+}
 ```
 
-3. **Install dependencies**
-```bash
-pip install -r requirements.txt
+### Modifying Priority Levels
+Update the `PRIORITY_CHOICES` in `models.py`:
+```python
+PRIORITY_CHOICES = [
+    ('low', 'Low'),
+    ('medium', 'Medium'),
+    ('high', 'High'),
+    # Add more choices here
+]
 ```
 
-4. **Configure environment variables**
+## Development
+
+### Running Tests
 ```bash
-cp .env.example .env
-# Edit .env with your configuration
+python manage.py test TaskMaster
 ```
 
-5. **Run migrations**
+### Creating New Migrations
 ```bash
-python manage.py makemigrations
+python manage.py makemigrations TaskMaster
 python manage.py migrate
 ```
 
-6. **Create a superuser**
-```bash
-python manage.py createsuperuser
-```
+### Django Admin
+Access the admin panel at `http://127.0.0.1:8000/admin/` to manage tasks through the Django admin interface.
 
-7. **Run the development server**
-```bash
-python manage.py runserver
-```
+## Contributing
 
-8. **Access the application**
-- Frontend: http://127.0.0.1:8000/
-- Admin Panel: http://127.0.0.1:8000/admin/
-
-## 🏗️ Project Structure
-
-```
-society-management-system/
-├── storefront/                 # Main Django project
-│   ├── settings.py            # Project settings
-│   ├── urls.py                # Main URL configuration
-│   └── wsgi.py                # WSGI configuration
-├── society/                    # Main application
-│   ├── models.py              # Database models
-│   ├── views.py               # View logic
-│   ├── forms.py               # Form definitions
-│   ├── admin.py               # Admin configuration
-│   ├── urls.py                # App URL configuration
-│   └── templates/             # HTML templates
-│       └── society/           # App-specific templates
-├── static/                    # Static files (CSS, JS, images)
-├── media/                     # User uploaded files
-├── requirements.txt           # Python dependencies
-├── .env.example              # Environment variables template
-└── README.md                 # This file
-```
-
-## 🎯 Key Models
-
-### Unit
-- Residential unit information (unit number, floor, area)
-- Resident assignment (One-to-One relationship with User)
-- Pending dues calculation
-
-### MaintenanceCharge
-- Monthly maintenance charges
-- Status tracking (pending/paid)
-- Due date management
-- Bulk generation support
-
-### ExtraCharge
-- Additional charges (repairs, events, etc.)
-- Flexible description and amount
-- Payment status tracking
-
-### Payment
-- Payment records with multiple methods
-- Automatic charge reconciliation
-- Transaction ID tracking
-- Payment date management
-
-### DutyTurn
-- Duty assignment system
-- Multiple duty types (security, cleanliness, etc.)
-- Assignment and completion tracking
-
-## 🔐 Security Features
-
-- **Password Hashing**: Django's secure password hashing
-- **CSRF Protection**: Cross-site request forgery protection
-- **SQL Injection Prevention**: Django ORM parameterized queries
-- **XSS Protection**: Automatic HTML escaping in templates
-- **Role-Based Access Control**: Admin and resident permission separation
-- **Secure Session Management**: Secure cookie configuration
-
-## 📊 Database Schema
-
-### Key Relationships
-- `Unit` → `User` (One-to-One)
-- `Unit` → `MaintenanceCharge` (One-to-Many)
-- `Unit` → `ExtraCharge` (One-to-Many)
-- `Unit` → `Payment` (One-to-Many)
-- `Payment` → `MaintenanceCharge` (Foreign Key, optional)
-- `Payment` → `ExtraCharge` (Foreign Key, optional)
-- `Unit` → `DutyTurn` (One-to-Many)
-- `DutyTurn` → `User` (Foreign Key for assigned person)
-
-## 🧪 Testing
-
-Run the test suite:
-```bash
-python manage.py test
-```
-
-Run specific app tests:
-```bash
-python manage.py test society
-```
-
-## 📈 Performance Optimization
-
-- **Database Indexing**: Strategic indexes on frequently queried fields
-- **Query Optimization**: Efficient Django ORM queries with select_related/prefetch_related
-- **Static File Optimization**: Minified CSS and JS
-- **Caching**: Template fragment caching for dashboard views
-- **Pagination**: Large datasets are paginated to improve performance
-
-## 🚀 Deployment
-
-### Production Setup
-
-1. **Set DEBUG to False** in settings.py
-2. **Configure allowed hosts**
-3. **Set up production database** (PostgreSQL recommended)
-4. **Configure static files serving**
-5. **Set up SSL/TLS certificates**
-6. **Configure environment variables**
-
-### Docker Deployment (Optional)
-
-```bash
-docker-compose up -d
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
+Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -212,51 +209,36 @@ Contributions are welcome! Please follow these guidelines:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 👨‍💻 Author
+## Author
 
-**Your Name**
-- Portfolio: [your-portfolio.com]
-- LinkedIn: [your-linkedin-profile]
-- GitHub: [your-github-username]
+Developed by Lavanya Datir - A passionate developer focused on creating intuitive and efficient web applications.
 
-## 🎓 Learning Outcomes
+- GitHub: https://github.com/datirlavanya-lang
+- LinkedIn: linkedin.com/in/lavanya-datir-371742353
+- Email: datirlavanya@gmail.com
 
-This project demonstrates expertise in:
+## Acknowledgments
 
-- **Full-Stack Web Development**: End-to-end application development
-- **Database Design**: Complex relational database modeling
-- **API Development**: RESTful API design and implementation
-- **Authentication & Authorization**: Secure user management systems
-- **Frontend Development**: Responsive UI/UX design
-- **Project Management**: Complete software development lifecycle
-- **Problem Solving**: Real-world business logic implementation
-- **Code Quality**: Clean, maintainable, and well-documented code
+- Built with Django - The web framework for perfectionists with deadlines
+- Inspired by modern task management applications
+- Dark theme design for better user experience
 
-## 🔮 Future Enhancements
+## Support
 
-- [ ] Mobile application (React Native)
-- [ ] Payment gateway integration (Razorpay/Stripe)
-- [ ] Advanced analytics with machine learning
-- [ ] Real-time notifications (WebSocket)
-- [ ] Multi-language support
-- [ ] Advanced reporting with custom queries
-- [ ] Integration with accounting software
-- [ ] IoT integration for smart society features
+For issues, questions, or suggestions, please open an issue on the GitHub repository.
 
-## 📞 Support
+## Roadmap
 
-For support, email support@societymanagement.com or open an issue in the repository.
-
----
-
-**Built with ❤️ using Django and Bootstrap**
-=======
-# L.A.-Datir
-First Git Repository
-<br>
-Author - Lavanya Datir
->>>>>>> 25b2026ca0ee29881a38db024fcce0f52612f3c9
+Future enhancements planned:
+- [ ] User authentication and multiple user support
+- [ ] Task categories and tags
+- [ ] Subtasks and task dependencies
+- [ ] Email notifications for due dates
+- [ ] Calendar view for tasks
+- [ ] Mobile app version
+- [ ] Export tasks to CSV/PDF
+- [ ] Task templates for recurring tasks
