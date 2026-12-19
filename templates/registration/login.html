@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Sign in</title>
+    <style>
+        :root {
+            --bg:#0f172a; --surface:#1e293b; --text:#f1f5f9; --muted:#94a3b8;
+            --accent:#14b8a6; --accent-hover:#0d9488; --border:#334155; --danger:#f87171;
+        }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body {
+            display:flex; align-items:center; justify-content:center; min-height:100vh;
+            padding:1.25rem; background:var(--bg); color:var(--text);
+            font-family:system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.5;
+        }
+        .container { width:100%; max-width:440px; }
+        .brand { margin:0 0 1.25rem .25rem; color:var(--accent); font-size:.9rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+        .card { padding:2rem; background:var(--surface); border:1px solid var(--border); border-radius:16px; }
+        h1 { font-size:1.7rem; letter-spacing:-.02em; }
+        .intro { margin:.4rem 0 1.5rem; color:var(--muted); }
+        form { display:flex; flex-direction:column; gap:1rem; }
+        form p { display:flex; flex-direction:column; gap:.4rem; }
+        label { font-size:.9rem; font-weight:600; }
+        input[type=text], input[type=password] {
+            width:100%; padding:.75rem .9rem; border:1px solid var(--border); border-radius:10px;
+            outline:none; background:var(--bg); color:var(--text); font:inherit;
+        }
+        input:focus { border-color:var(--accent); }
+        button {
+            margin-top:.25rem; padding:.75rem 1rem; border:0; border-radius:10px;
+            background:var(--accent); color:#042f2e; cursor:pointer; font:inherit; font-weight:700;
+        }
+        button:hover { background:var(--accent-hover); }
+        .error { margin:0 0 1rem; padding:.7rem .85rem; border:1px solid var(--danger); border-radius:10px; color:var(--danger); }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <p class="brand">TaskMaster</p>
+        <section class="card">
+            <h1>Welcome back</h1>
+            <p class="intro">Sign in to continue to your tasks.</p>
+            {% if form.errors %}
+                <p class="error" role="alert">Your username or password was not recognized. Please try again.</p>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Sign in</button>
+                <input type="hidden" name="next" value="{{ next }}">
+            </form>
+        </section>
+    </main>
+</body>
+</html>

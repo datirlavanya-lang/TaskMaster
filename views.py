@@ -1,16 +1,18 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
-from django.utils import timezone
 from datetime import date
 from .models import Task
 from .forms import TaskForm
 
 
+@login_required
 def task_list(request):
     search_query = request.GET.get('search', '')
     filter_status = request.GET.get('filter', 'all')
     sort_by = request.GET.get('sort', 'created')
     
-    tasks = Task.objects.all()
+    user_tasks = Task.objects.filter(user=request.user)
+    tasks = user_tasks
     
     # Search
     if search_query:
@@ -32,13 +34,15 @@ def task_list(request):
         tasks = tasks.order_by('completed', '-created_at')
     
     # Calculate stats
-    total_tasks = Task.objects.count()
-    completed_tasks = Task.objects.filter(completed=True).count()
+    total_tasks = user_tasks.count()
+    completed_tasks = user_tasks.filter(completed=True).count()
     
     if request.method == "POST":
         form = TaskForm(request.POST)
         if form.is_valid():
-            form.save()
+            task = form.save(commit=False)
+            task.user = request.user
+            task.save()
             return redirect("task_list")
     else:
         form = TaskForm()
@@ -55,8 +59,9 @@ def task_list(request):
     })
 
 
+@login_required
 def task_edit(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == "POST":
         form = TaskForm(request.POST, instance=task)
         if form.is_valid():
@@ -67,16 +72,18 @@ def task_edit(request, pk):
     return render(request, "TaskMaster/to2.html", {"form": form, "task": task})
 
 
+@login_required
 def task_delete(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(Task, pk=pk, user=request.user)
     if request.method == "POST":
         task.delete()
         return redirect("task_list")
     return render(request, "TaskMaster/task_confirm_delete.html", {"task": task})
 
 
+@login_required
 def task_toggle(request, pk):
-    task = get_object_or_404(Task, pk=pk)
+    task = get_object_or_404(Task, pk=pk, user=request.user)
     task.completed = not task.completed
     task.save()
     return redirect("task_list")

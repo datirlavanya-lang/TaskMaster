@@ -1,3 +1,10 @@
 from django.contrib import admin
+from .models import Task
 
-# Register your models here.
+
+@admin.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+    list_display = ("title", "user", "completed", "priority", "due_date")
+    list_filter = ("completed", "priority")
+    search_fields = ("title", "user__username")
+    list_select_related = ("user",)
