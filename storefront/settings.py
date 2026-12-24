@@ -9,9 +9,11 @@ SECRET_KEY = os.environ.get(
 )
 DEBUG = os.environ.get("DJANGO_DEBUG", "1").lower() in {"1", "true", "yes"}
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if host.strip()
+    "taskmaster-zeta-steel.vercel.app",
+    "taskmaster-git-main-datirlavanya-6215s-projects.vercel.app",
+    "taskmaster-3m2k1j25w-datirlavanya-6215s-projects.vercel.app",
+    "localhost",
+    "127.0.0.1",
 ]
 
 INSTALLED_APPS = [
