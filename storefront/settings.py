@@ -23,7 +23,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "rest_framework.authtoken",
-    "TaskMaster.apps.TaskmasterConfig",
+    "taskmaster.apps.TaskmasterConfig",
 ]
 
 MIDDLEWARE = [

@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('TaskMaster', '0001_initial'),
+        ("taskmaster", "0001_initial"),
     ]
 
     operations = [

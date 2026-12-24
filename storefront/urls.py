@@ -15,5 +15,5 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name="logout",
     ),
-    path("", include("TaskMaster.urls")),
+    path("", include("taskmaster.urls")),
 ]

@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('TaskMaster', '0002_task_due_date_task_priority_alter_task_id'),
+        ("taskmaster", "0002_task_due_date_task_priority_alter_task_id"),
     ]
 
     operations = [

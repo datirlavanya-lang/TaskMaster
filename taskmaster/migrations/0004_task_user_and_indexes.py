@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ("TaskMaster", "0003_alter_task_due_date"),
+        ("taskmaster", "0003_alter_task_due_date"),
     ]
 
     operations = [
